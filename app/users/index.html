@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users App</title>
+</head>
+
+<body>
+
+<h1>Users List</h1>
+
+<button onclick="loadUsers()">Load Users</button>
+
+<ul id="users"></ul>
+
+<script>
+function loadUsers() {
+
+  fetch('/odata/v4/user/Users')
+    .then(response => response.json())
+    .then(data => {
+
+      const list = document.getElementById("users");
+      list.innerHTML = "";
+
+      data.value.forEach(u => {
+        const li = document.createElement("li");
+        li.textContent = u.name + " - " + u.email;
+        list.appendChild(li);
+      });
+
+    });
+
+}
+</script>
+
+</body>
+</html>
